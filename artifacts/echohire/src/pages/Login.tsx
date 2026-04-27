@@ -1,15 +1,60 @@
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { BrainCircuit, ArrowLeft } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useToast } from "@/hooks/use-toast";
+import {
+  BrainCircuit,
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  Loader2,
+  AlertCircle,
+} from "lucide-react";
+
+type Errors = { email?: string; password?: string; form?: string };
 
 export default function Login() {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [email, setEmail] = useState("alex@echohire.ai");
+  const [password, setPassword] = useState("demo-password");
+  const [showPwd, setShowPwd] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validate = (): Errors => {
+    const next: Errors = {};
+    if (!email.trim()) {
+      next.email = "Enter your email to continue.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      next.email = "That doesn't look like a valid email. Try name@company.com.";
+    }
+    if (!password) {
+      next.password = "Enter your password.";
+    } else if (password.length < 6) {
+      next.password = "Passwords are at least 6 characters. Check for typos.";
+    }
+    return next;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const found = validate();
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    setSubmitting(true);
+    // Simulate auth call (visible system status — heuristic 1)
+    await new Promise((r) => setTimeout(r, 700));
+    setSubmitting(false);
+    toast({
+      title: "Welcome back, Alex",
+      description: "Loading your dashboard...",
+    });
     setLocation("/dashboard");
   };
 
@@ -20,7 +65,7 @@ export default function Login() {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 to-[#0B1120] z-10 mix-blend-multiply" />
         <img
           src="/images/auth-bg.png"
-          alt="Futuristic Tech"
+          alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/40 z-20" />
@@ -81,20 +126,61 @@ export default function Login() {
                 </p>
               </div>
 
-              <form className="space-y-5" onSubmit={handleSubmit}>
+              {errors.form && (
+                <Alert
+                  variant="destructive"
+                  className="mb-5 border-red-200 bg-red-50 text-red-800"
+                >
+                  <AlertCircle className="w-4 h-4" />
+                  <AlertDescription>{errors.form}</AlertDescription>
+                </Alert>
+              )}
+
+              <form className="space-y-5" onSubmit={handleSubmit} noValidate>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Email</label>
+                  <label
+                    htmlFor="login-email"
+                    className="text-sm font-medium text-gray-700"
+                  >
+                    Email
+                  </label>
                   <Input
+                    id="login-email"
                     type="email"
-                    placeholder="name@example.com"
+                    placeholder="name@company.com"
                     autoComplete="email"
-                    defaultValue="alex@echohire.ai"
-                    className="bg-gray-50 border-gray-200 focus:bg-white"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errors.email)
+                        setErrors((p) => ({ ...p, email: undefined }));
+                    }}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    className={`bg-gray-50 border-gray-200 focus:bg-white ${
+                      errors.email
+                        ? "border-red-400 focus-visible:ring-red-400"
+                        : ""
+                    }`}
                   />
+                  {errors.email && (
+                    <p
+                      id="email-error"
+                      role="alert"
+                      className="text-xs text-red-600 flex items-start gap-1.5 mt-1"
+                    >
+                      <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
+
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <label className="text-sm font-medium text-gray-700">
+                    <label
+                      htmlFor="login-pwd"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Password
                     </label>
                     <a
@@ -104,20 +190,66 @@ export default function Login() {
                       Forgot password?
                     </a>
                   </div>
-                  <Input
-                    type="password"
-                    placeholder="••••••••"
-                    autoComplete="current-password"
-                    defaultValue="demo-password"
-                    className="bg-gray-50 border-gray-200 focus:bg-white"
-                  />
+                  <div className="relative">
+                    <Input
+                      id="login-pwd"
+                      type={showPwd ? "text" : "password"}
+                      placeholder="At least 6 characters"
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        if (errors.password)
+                          setErrors((p) => ({ ...p, password: undefined }));
+                      }}
+                      aria-invalid={!!errors.password}
+                      aria-describedby={
+                        errors.password ? "pwd-error" : undefined
+                      }
+                      className={`pr-10 bg-gray-50 border-gray-200 focus:bg-white ${
+                        errors.password
+                          ? "border-red-400 focus-visible:ring-red-400"
+                          : ""
+                      }`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPwd((s) => !s)}
+                      aria-label={showPwd ? "Hide password" : "Show password"}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-gray-600 rounded"
+                    >
+                      {showPwd ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <p
+                      id="pwd-error"
+                      role="alert"
+                      className="text-xs text-red-600 flex items-start gap-1.5 mt-1"
+                    >
+                      <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
+                      {errors.password}
+                    </p>
+                  )}
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white h-11 text-base shadow-sm"
+                  disabled={submitting}
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white h-11 text-base shadow-sm disabled:opacity-80"
                 >
-                  Log in to EchoHire
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Signing you in...
+                    </>
+                  ) : (
+                    "Log in to EchoHire"
+                  )}
                 </Button>
               </form>
 
@@ -131,14 +263,18 @@ export default function Login() {
 
               <div className="mt-6 grid grid-cols-2 gap-3">
                 <Button
+                  type="button"
                   variant="outline"
+                  disabled={submitting}
                   className="border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
                   onClick={() => setLocation("/dashboard")}
                 >
                   Google
                 </Button>
                 <Button
+                  type="button"
                   variant="outline"
+                  disabled={submitting}
                   className="border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
                   onClick={() => setLocation("/dashboard")}
                 >
@@ -148,7 +284,10 @@ export default function Login() {
 
               <p className="text-center text-sm text-gray-600 mt-8">
                 Don't have an account?{" "}
-                <a href="#" className="font-semibold text-blue-600 hover:text-blue-700">
+                <a
+                  href="#"
+                  className="font-semibold text-blue-600 hover:text-blue-700"
+                >
                   Sign up
                 </a>
               </p>

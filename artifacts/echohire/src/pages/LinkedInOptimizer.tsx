@@ -1,9 +1,29 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle2, Sparkles, ArrowRight, Eye, TrendingUp } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useToast } from "@/hooks/use-toast";
+import {
+  CheckCircle2,
+  Sparkles,
+  ArrowRight,
+  Eye,
+  TrendingUp,
+  Loader2,
+} from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
 
 const improvements = [
@@ -14,18 +34,76 @@ const improvements = [
 ];
 
 export default function LinkedInOptimizer() {
+  const { toast } = useToast();
+  const [applying, setApplying] = useState(false);
+
+  const handleApply = async () => {
+    setApplying(true);
+    await new Promise((r) => setTimeout(r, 900));
+    setApplying(false);
+    toast({
+      title: "Profile updated on LinkedIn",
+      description: "Your new headline and summary are live.",
+    });
+  };
+
+  const handlePreview = () => {
+    toast({
+      title: "Preview ready",
+      description: "Scroll to the AI Optimized card to see the new profile.",
+    });
+  };
+
   return (
     <AppLayout
       title="LinkedIn Optimization"
       subtitle="AI-rewritten headline, summary, and experience for higher recruiter visibility."
       actions={
         <>
-          <Button variant="outline" className="gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="gap-2"
+            onClick={handlePreview}
+          >
             <Eye className="w-4 h-4" /> Preview
           </Button>
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
-            Apply to LinkedIn <ArrowRight className="w-4 h-4" />
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                type="button"
+                disabled={applying}
+                className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
+              >
+                {applying ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <>
+                    Apply to LinkedIn <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Publish to LinkedIn?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will replace your current headline and About section with
+                  the AI-optimized version. You can revert from your version
+                  history at any time.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleApply}
+                  className="bg-blue-600 hover:bg-blue-700"
+                >
+                  Yes, publish now
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </>
       }
     >

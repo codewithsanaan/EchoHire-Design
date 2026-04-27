@@ -1,8 +1,15 @@
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Info } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -48,9 +55,11 @@ export default function Dashboard() {
           <Button variant="outline" className="gap-2">
             <Calendar className="w-4 h-4" /> This week
           </Button>
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
-            New Interview <ArrowUpRight className="w-4 h-4" />
-          </Button>
+          <Link href="/interview">
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
+              New Interview <ArrowUpRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </>
       }
     >
@@ -66,7 +75,24 @@ export default function Dashboard() {
               <Award className="w-6 h-6 text-blue-600" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-gray-500">Interview Score</p>
+              <p className="text-sm font-medium text-gray-500 flex items-center gap-1.5">
+                Interview Score
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label="What is interview score?"
+                      className="text-gray-400 hover:text-gray-600"
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    Average AI rating across your last 5 mock interviews — based
+                    on clarity, depth, and structure.
+                  </TooltipContent>
+                </Tooltip>
+              </p>
               <div className="flex items-baseline gap-2">
                 <h4 className="text-3xl font-bold tracking-tight">82</h4>
                 <span className="text-sm text-gray-500">/ 100</span>

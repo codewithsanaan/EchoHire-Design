@@ -1,22 +1,107 @@
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Upload, Download, AlertCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import {
+  CheckCircle2,
+  Upload,
+  Download,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
 
 export default function Resume() {
+  const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [exporting, setExporting] = useState(false);
+
+  const handleUploadClick = () => fileInputRef.current?.click();
+
+  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Error prevention with helpful recovery (heuristic 5, 9)
+    const allowed = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ];
+    if (!allowed.includes(file.type)) {
+      toast({
+        variant: "destructive",
+        title: "Unsupported file type",
+        description: "Please upload a PDF or Word document (.pdf, .doc, .docx).",
+      });
+      e.target.value = "";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast({
+        variant: "destructive",
+        title: "File too large",
+        description: "Resumes must be under 5 MB. Try compressing your PDF.",
+      });
+      e.target.value = "";
+      return;
+    }
+
+    toast({
+      title: `Uploaded ${file.name}`,
+      description: "Re-analyzing your resume against the target role...",
+    });
+    e.target.value = "";
+  };
+
+  const handleExport = async () => {
+    setExporting(true);
+    await new Promise((r) => setTimeout(r, 800));
+    setExporting(false);
+    toast({
+      title: "Resume exported",
+      description: "Your PDF download will begin shortly.",
+    });
+  };
+
   return (
     <AppLayout
       title="Resume Analysis"
       subtitle="Senior Frontend Engineer at Vercel · Match score updated 2 min ago"
       actions={
         <>
-          <Button variant="outline" className="gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf,.doc,.docx"
+            className="hidden"
+            onChange={handleFile}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            className="gap-2"
+            onClick={handleUploadClick}
+          >
             <Upload className="w-4 h-4" /> Upload new
           </Button>
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
-            <Download className="w-4 h-4" /> Export PDF
+          <Button
+            type="button"
+            disabled={exporting}
+            onClick={handleExport}
+            className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
+          >
+            {exporting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" /> Exporting...
+              </>
+            ) : (
+              <>
+                <Download className="w-4 h-4" /> Export PDF
+              </>
+            )}
           </Button>
         </>
       }

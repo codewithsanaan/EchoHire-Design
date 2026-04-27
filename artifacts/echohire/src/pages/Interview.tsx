@@ -1,17 +1,38 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useToast } from "@/hooks/use-toast";
 import {
   BrainCircuit,
   Mic,
+  MicOff,
   Send,
   Video,
+  VideoOff,
   PhoneOff,
   Settings,
   Clock,
+  Loader2,
 } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
 
@@ -49,17 +70,23 @@ const initialMessages: Msg[] = [
 ];
 
 export default function Interview() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
   const [messages, setMessages] = useState<Msg[]>(initialMessages);
   const [input, setInput] = useState("");
+  const [sending, setSending] = useState(false);
+  const [micOn, setMicOn] = useState(true);
+  const [videoOn, setVideoOn] = useState(true);
 
-  const handleSend = (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || sending) return;
+    const text = input.trim();
     setMessages((prev) => [
       ...prev,
       {
         from: "me",
-        text: input.trim(),
+        text,
         time: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
@@ -67,6 +94,17 @@ export default function Interview() {
       },
     ]);
     setInput("");
+    setSending(true);
+    await new Promise((r) => setTimeout(r, 600));
+    setSending(false);
+  };
+
+  const endInterview = () => {
+    toast({
+      title: "Interview ended",
+      description: "Your transcript and feedback have been saved.",
+    });
+    setLocation("/dashboard");
   };
 
   return (
@@ -75,11 +113,17 @@ export default function Interview() {
       subtitle="Senior Frontend Engineer · System Design & Architecture"
       actions={
         <>
-          <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 gap-1">
+          <Badge
+            variant="outline"
+            className="bg-blue-50 text-blue-700 border-blue-200 gap-1"
+          >
             <Clock className="w-3 h-3" />
             12:34 elapsed
           </Badge>
-          <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">
+          <Badge
+            variant="outline"
+            className="bg-gray-50 text-gray-700 border-gray-200"
+          >
             Question 3 of 5
           </Badge>
         </>
@@ -89,29 +133,38 @@ export default function Interview() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="grid lg:grid-cols-5 gap-5 h-[calc(100vh-220px)] min-h-[600px]"
+        className="grid lg:grid-cols-5 gap-5 h-[calc(100vh-260px)] min-h-[600px]"
       >
         {/* Video panel */}
         <Card className="lg:col-span-2 shadow-sm border-gray-200 overflow-hidden flex flex-col bg-gray-950 relative">
           <div className="flex-1 relative">
             <img
               src="/images/avatar-1.png"
-              alt="You"
-              className="w-full h-full object-cover opacity-90"
+              alt="Your camera feed"
+              className={`w-full h-full object-cover transition-opacity ${
+                videoOn ? "opacity-90" : "opacity-20"
+              }`}
             />
+            {!videoOn && (
+              <div className="absolute inset-0 flex items-center justify-center text-white/70 text-sm font-medium">
+                Camera off
+              </div>
+            )}
             <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur text-white text-xs px-3 py-1.5 rounded-md font-medium">
-              Alex (You)
+              Alex (You){!micOn && " · muted"}
             </div>
 
             {/* AI Interviewer Bubble */}
             <div className="absolute top-4 right-4 w-28 h-36 rounded-lg overflow-hidden border-2 border-blue-500 shadow-2xl bg-gray-900">
               <img
                 src="/images/avatar-2.png"
-                alt="Interviewer"
+                alt="Echo, your AI interviewer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-1.5">
-                <p className="text-[10px] text-white text-center font-medium">Echo (AI)</p>
+                <p className="text-[10px] text-white text-center font-medium">
+                  Echo (AI)
+                </p>
               </div>
             </div>
 
@@ -123,30 +176,99 @@ export default function Interview() {
           </div>
 
           <div className="p-4 bg-gray-900 border-t border-white/10 flex items-center justify-center gap-3">
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 w-10 h-10"
-            >
-              <Mic className="w-4 h-4" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 w-10 h-10"
-            >
-              <Video className="w-4 h-4" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 w-10 h-10"
-            >
-              <Settings className="w-4 h-4" />
-            </Button>
-            <Button className="rounded-full px-5 font-medium bg-red-600 hover:bg-red-700 text-white gap-2">
-              <PhoneOff className="w-4 h-4" /> End Interview
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setMicOn((v) => !v)}
+                  aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
+                  aria-pressed={!micOn}
+                  className={`rounded-full border-white/20 text-white hover:bg-white/20 w-10 h-10 ${
+                    micOn ? "bg-white/10" : "bg-red-600/40 border-red-500/50"
+                  }`}
+                >
+                  {micOn ? (
+                    <Mic className="w-4 h-4" />
+                  ) : (
+                    <MicOff className="w-4 h-4" />
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {micOn ? "Mute microphone" : "Unmute microphone"}
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setVideoOn((v) => !v)}
+                  aria-label={videoOn ? "Turn off camera" : "Turn on camera"}
+                  aria-pressed={!videoOn}
+                  className={`rounded-full border-white/20 text-white hover:bg-white/20 w-10 h-10 ${
+                    videoOn ? "bg-white/10" : "bg-red-600/40 border-red-500/50"
+                  }`}
+                >
+                  {videoOn ? (
+                    <Video className="w-4 h-4" />
+                  ) : (
+                    <VideoOff className="w-4 h-4" />
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {videoOn ? "Turn off camera" : "Turn on camera"}
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Audio & video settings"
+                  className="rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 w-10 h-10"
+                >
+                  <Settings className="w-4 h-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Audio & video settings</TooltipContent>
+            </Tooltip>
+
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  type="button"
+                  className="rounded-full px-5 font-medium bg-red-600 hover:bg-red-700 text-white gap-2"
+                >
+                  <PhoneOff className="w-4 h-4" /> End Interview
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>End this interview?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Your transcript and AI feedback will be saved to your
+                    dashboard. You'll exit before completing all 5 questions.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Keep going</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={endInterview}
+                    className="bg-red-600 hover:bg-red-700"
+                  >
+                    End interview
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </Card>
 
@@ -155,7 +277,9 @@ export default function Interview() {
           <div className="p-4 border-b flex items-center justify-between shrink-0">
             <div>
               <h4 className="font-semibold text-gray-900">Live Transcript</h4>
-              <p className="text-xs text-gray-500">Auto-saved · End-to-end encrypted</p>
+              <p className="text-xs text-gray-500">
+                Auto-saved · End-to-end encrypted
+              </p>
             </div>
             <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">
               Recording
@@ -171,22 +295,40 @@ export default function Interview() {
                   </div>
                   <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-800 shadow-sm">
                     <p>{m.text}</p>
-                    <span className="text-[10px] text-gray-400 block mt-2">{m.time}</span>
+                    <span className="text-[10px] text-gray-400 block mt-2">
+                      {m.time}
+                    </span>
                   </div>
                 </div>
               ) : (
-                <div key={i} className="flex gap-3 max-w-[85%] self-end flex-row-reverse">
+                <div
+                  key={i}
+                  className="flex gap-3 max-w-[85%] self-end flex-row-reverse"
+                >
                   <img
                     src="/images/avatar-1.png"
-                    alt="You"
+                    alt=""
                     className="w-8 h-8 rounded-full border object-cover shrink-0"
                   />
                   <div className="bg-blue-600 text-white rounded-2xl rounded-tr-sm p-4 text-sm shadow-sm">
                     <p>{m.text}</p>
-                    <span className="text-[10px] text-blue-200 block mt-2">{m.time}</span>
+                    <span className="text-[10px] text-blue-200 block mt-2">
+                      {m.time}
+                    </span>
                   </div>
                 </div>
               )
+            )}
+            {sending && (
+              <div className="flex gap-3 max-w-[85%]">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shrink-0">
+                  <BrainCircuit className="w-4 h-4 text-white" />
+                </div>
+                <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-500 shadow-sm flex items-center gap-2">
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  Echo is thinking...
+                </div>
+              </div>
             )}
           </div>
 
@@ -194,17 +336,30 @@ export default function Interview() {
             <div className="relative flex items-center">
               <Input
                 placeholder="Type your response or use voice..."
+                aria-label="Your response"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                disabled={sending}
                 className="pr-12 bg-gray-50 border-gray-200"
               />
-              <Button
-                type="submit"
-                size="icon"
-                className="absolute right-1 w-8 h-8 rounded-md bg-blue-600 hover:bg-blue-700"
-              >
-                <Send className="w-4 h-4" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="submit"
+                    size="icon"
+                    disabled={!input.trim() || sending}
+                    aria-label="Send response"
+                    className="absolute right-1 w-8 h-8 rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+                  >
+                    {sending ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Send (Enter)</TooltipContent>
+              </Tooltip>
             </div>
             <div className="flex items-center justify-between mt-2 text-[11px] text-gray-500">
               <span>Press Enter to send · Shift+Enter for new line</span>
