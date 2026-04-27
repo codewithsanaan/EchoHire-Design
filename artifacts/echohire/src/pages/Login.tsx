@@ -13,6 +13,8 @@ import {
   EyeOff,
   Loader2,
   AlertCircle,
+  CheckCircle2,
+  Sparkles,
 } from "lucide-react";
 
 type Errors = { email?: string; password?: string; form?: string };
@@ -48,7 +50,6 @@ export default function Login() {
     if (Object.keys(found).length > 0) return;
 
     setSubmitting(true);
-    // Simulate auth call (visible system status — heuristic 1)
     await new Promise((r) => setTimeout(r, 700));
     setSubmitting(false);
     toast({
@@ -59,43 +60,58 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-[#0B1120]">
-      {/* Left: Image */}
-      <div className="hidden lg:block relative bg-black overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 to-[#0B1120] z-10 mix-blend-multiply" />
-        <img
-          src="/images/auth-bg.png"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/40 z-20" />
+    <div className="min-h-screen grid lg:grid-cols-2 bg-[#F7FBFC]">
+      {/* Left: Branded panel */}
+      <div className="hidden lg:flex relative bg-gradient-to-br from-[#D6E6F2] via-[#B9D7EA] to-[#769FCD] overflow-hidden flex-col justify-between p-12">
+        {/* Decorative blurs */}
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/30 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#F7FBFC]/40 blur-3xl pointer-events-none" />
 
         <Link
           href="/"
-          className="absolute top-8 left-8 z-30 flex items-center gap-2 text-blue-100/80 hover:text-white text-sm font-medium transition-colors"
+          className="relative z-10 flex items-center gap-2 text-white/90 hover:text-white text-sm font-medium transition-colors w-fit"
         >
           <ArrowLeft className="w-4 h-4" /> Back to home
         </Link>
 
-        <div className="absolute bottom-16 left-12 z-30 max-w-md">
-          <div className="w-12 h-12 rounded bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center mb-6">
-            <BrainCircuit className="w-6 h-6 text-white" />
+        <div className="relative z-10 max-w-md">
+          <div className="w-12 h-12 rounded bg-white/90 flex items-center justify-center mb-6 shadow-lg">
+            <BrainCircuit className="w-6 h-6 text-[#769FCD]" />
           </div>
-          <h2 className="text-3xl font-bold text-white mb-4 leading-tight">
+          <h2 className="text-4xl font-bold text-white mb-4 leading-tight">
             Elevate your career trajectory.
           </h2>
-          <p className="text-blue-100/80">
+          <p className="text-white/90 mb-8">
             Join thousands of tech professionals using EchoHire to land their
             dream roles at top-tier companies.
           </p>
+          <ul className="flex flex-col gap-3 text-sm text-white/90">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-white" /> AI mock interviews
+              with feedback
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-white" /> LinkedIn profile
+              optimization
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-white" /> Resume scoring
+              against any job
+            </li>
+          </ul>
+        </div>
+
+        <div className="relative z-10 flex items-center gap-3 text-white/80 text-xs">
+          <Sparkles className="w-3.5 h-3.5" />
+          Trusted by engineers at FAANG-tier companies
         </div>
       </div>
 
       {/* Right: Form */}
-      <div className="bg-[#0B1120] flex items-center justify-center p-6 lg:p-12 relative">
+      <div className="bg-[#F7FBFC] flex items-center justify-center p-6 lg:p-12 relative">
         <Link
           href="/"
-          className="lg:hidden absolute top-6 left-6 flex items-center gap-2 text-blue-100/80 hover:text-white text-sm font-medium"
+          className="lg:hidden absolute top-6 left-6 flex items-center gap-2 text-slate-600 hover:text-slate-900 text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" /> Back
         </Link>
@@ -106,11 +122,11 @@ export default function Login() {
           transition={{ duration: 0.5 }}
           className="w-full max-w-md"
         >
-          <Card className="bg-white border-white text-gray-900 shadow-2xl">
+          <Card className="bg-white border-[#D6E6F2] text-slate-900 shadow-[0_30px_80px_-30px_rgba(118,159,205,0.45)]">
             <CardContent className="p-8">
               <div className="flex justify-center mb-6 lg:hidden">
-                <div className="flex items-center gap-2 font-bold text-xl text-gray-900">
-                  <div className="w-7 h-7 rounded bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center">
+                <div className="flex items-center gap-2 font-bold text-xl text-slate-900">
+                  <div className="w-7 h-7 rounded bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center">
                     <BrainCircuit className="w-4 h-4 text-white" />
                   </div>
                   EchoHire
@@ -118,10 +134,10 @@ export default function Login() {
               </div>
 
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                   Welcome back!
                 </h2>
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="text-sm text-slate-500 mt-2">
                   Log in to continue your career journey.
                 </p>
               </div>
@@ -129,7 +145,7 @@ export default function Login() {
               {errors.form && (
                 <Alert
                   variant="destructive"
-                  className="mb-5 border-red-200 bg-red-50 text-red-800"
+                  className="mb-5 border-[#B9D7EA] bg-[#D6E6F2]/60 text-[#5e87b8]"
                 >
                   <AlertCircle className="w-4 h-4" />
                   <AlertDescription>{errors.form}</AlertDescription>
@@ -140,7 +156,7 @@ export default function Login() {
                 <div className="space-y-2">
                   <label
                     htmlFor="login-email"
-                    className="text-sm font-medium text-gray-700"
+                    className="text-sm font-medium text-slate-700"
                   >
                     Email
                   </label>
@@ -157,9 +173,9 @@ export default function Login() {
                     }}
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? "email-error" : undefined}
-                    className={`bg-gray-50 border-gray-200 focus:bg-white ${
+                    className={`bg-[#F7FBFC] border-[#D6E6F2] focus:bg-white focus-visible:ring-[#769FCD] ${
                       errors.email
-                        ? "border-red-400 focus-visible:ring-red-400"
+                        ? "border-[#5e87b8] focus-visible:ring-[#5e87b8]"
                         : ""
                     }`}
                   />
@@ -167,7 +183,7 @@ export default function Login() {
                     <p
                       id="email-error"
                       role="alert"
-                      className="text-xs text-red-600 flex items-start gap-1.5 mt-1"
+                      className="text-xs text-[#5e87b8] flex items-start gap-1.5 mt-1 font-medium"
                     >
                       <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
                       {errors.email}
@@ -179,13 +195,13 @@ export default function Login() {
                   <div className="flex justify-between items-center">
                     <label
                       htmlFor="login-pwd"
-                      className="text-sm font-medium text-gray-700"
+                      className="text-sm font-medium text-slate-700"
                     >
                       Password
                     </label>
                     <a
                       href="#"
-                      className="text-xs text-blue-600 hover:text-blue-700 font-medium"
+                      className="text-xs text-[#769FCD] hover:text-[#5e87b8] font-medium"
                     >
                       Forgot password?
                     </a>
@@ -206,9 +222,9 @@ export default function Login() {
                       aria-describedby={
                         errors.password ? "pwd-error" : undefined
                       }
-                      className={`pr-10 bg-gray-50 border-gray-200 focus:bg-white ${
+                      className={`pr-10 bg-[#F7FBFC] border-[#D6E6F2] focus:bg-white focus-visible:ring-[#769FCD] ${
                         errors.password
-                          ? "border-red-400 focus-visible:ring-red-400"
+                          ? "border-[#5e87b8] focus-visible:ring-[#5e87b8]"
                           : ""
                       }`}
                     />
@@ -216,7 +232,7 @@ export default function Login() {
                       type="button"
                       onClick={() => setShowPwd((s) => !s)}
                       aria-label={showPwd ? "Hide password" : "Show password"}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-gray-600 rounded"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-[#769FCD] rounded"
                     >
                       {showPwd ? (
                         <EyeOff className="w-4 h-4" />
@@ -229,7 +245,7 @@ export default function Login() {
                     <p
                       id="pwd-error"
                       role="alert"
-                      className="text-xs text-red-600 flex items-start gap-1.5 mt-1"
+                      className="text-xs text-[#5e87b8] flex items-start gap-1.5 mt-1 font-medium"
                     >
                       <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
                       {errors.password}
@@ -240,7 +256,7 @@ export default function Login() {
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white h-11 text-base shadow-sm disabled:opacity-80"
+                  className="w-full bg-[#769FCD] hover:bg-[#5e87b8] text-white h-11 text-base shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)] disabled:opacity-80"
                 >
                   {submitting ? (
                     <>
@@ -254,11 +270,11 @@ export default function Login() {
               </form>
 
               <div className="mt-6 flex items-center gap-3">
-                <div className="flex-1 h-px bg-gray-200" />
-                <span className="text-xs text-gray-500 uppercase font-medium tracking-wider">
+                <div className="flex-1 h-px bg-[#D6E6F2]" />
+                <span className="text-xs text-slate-400 uppercase font-medium tracking-wider">
                   Or continue with
                 </span>
-                <div className="flex-1 h-px bg-gray-200" />
+                <div className="flex-1 h-px bg-[#D6E6F2]" />
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3">
@@ -266,7 +282,7 @@ export default function Login() {
                   type="button"
                   variant="outline"
                   disabled={submitting}
-                  className="border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
+                  className="border-[#D6E6F2] bg-white hover:bg-[#F7FBFC] text-slate-700"
                   onClick={() => setLocation("/dashboard")}
                 >
                   Google
@@ -275,18 +291,18 @@ export default function Login() {
                   type="button"
                   variant="outline"
                   disabled={submitting}
-                  className="border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
+                  className="border-[#D6E6F2] bg-white hover:bg-[#F7FBFC] text-slate-700"
                   onClick={() => setLocation("/dashboard")}
                 >
                   GitHub
                 </Button>
               </div>
 
-              <p className="text-center text-sm text-gray-600 mt-8">
+              <p className="text-center text-sm text-slate-600 mt-8">
                 Don't have an account?{" "}
                 <a
                   href="#"
-                  className="font-semibold text-blue-600 hover:text-blue-700"
+                  className="font-semibold text-[#769FCD] hover:text-[#5e87b8]"
                 >
                   Sign up
                 </a>

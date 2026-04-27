@@ -91,7 +91,7 @@ export default function Resume() {
             type="button"
             disabled={exporting}
             onClick={handleExport}
-            className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
+            className="bg-[#769FCD] hover:bg-[#5e87b8] text-white gap-2"
           >
             {exporting ? (
               <>
@@ -139,7 +139,7 @@ export default function Resume() {
                   </div>
                   <ul className="list-disc pl-4 text-xs text-gray-700 space-y-1.5">
                     <li>
-                      <span className="bg-green-100/70 px-1 rounded">
+                      <span className="bg-[#D6E6F2]/70 px-1 rounded">
                         Spearheaded migration of legacy monolith to React/Next.js
                         micro-frontends, improving LCP by 45%.
                       </span>
@@ -149,7 +149,7 @@ export default function Resume() {
                       teams.
                     </li>
                     <li>
-                      <span className="border-b-2 border-dashed border-red-400">
+                      <span className="border-b-2 border-dashed border-[#769FCD]">
                         Worked on the backend API using Node.js and Express.
                       </span>
                     </li>
@@ -214,7 +214,7 @@ export default function Resume() {
               </p>
             </div>
 
-            <div className="flex items-center gap-5 p-5 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border border-blue-100">
+            <div className="flex items-center gap-5 p-5 bg-gradient-to-br from-[#D6E6F2]/40 to-[#B9D7EA]/40 rounded-xl border border-[#D6E6F2]">
               <div className="relative w-24 h-24 shrink-0">
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                   <circle
@@ -226,7 +226,7 @@ export default function Resume() {
                     fill="transparent"
                   />
                   <circle
-                    className="text-blue-600 stroke-current drop-shadow-[0_0_8px_rgba(37,99,235,0.4)]"
+                    className="text-[#769FCD] stroke-current drop-shadow-[0_0_8px_rgba(118,159,205,0.45)]"
                     strokeWidth="8"
                     strokeLinecap="round"
                     cx="50"
@@ -253,7 +253,7 @@ export default function Resume() {
             </div>
 
             <div>
-              <h5 className="flex items-center gap-2 text-sm font-semibold text-green-700 mb-3">
+              <h5 className="flex items-center gap-2 text-sm font-semibold text-[#5e87b8] mb-3">
                 <CheckCircle2 className="w-4 h-4" /> Strengths
               </h5>
               <ul className="text-sm text-gray-600 space-y-2">
@@ -273,11 +273,11 @@ export default function Resume() {
             </div>
 
             <div>
-              <h5 className="flex items-center gap-2 text-sm font-semibold text-red-600 mb-3">
+              <h5 className="flex items-center gap-2 text-sm font-semibold text-[#5e87b8] mb-3">
                 <AlertCircle className="w-4 h-4" /> Action Items
               </h5>
-              <div className="bg-red-50 p-4 rounded-lg border border-red-100 text-sm">
-                <span className="font-medium text-red-800 block mb-1">
+              <div className="bg-[#D6E6F2]/60 p-4 rounded-lg border border-[#B9D7EA] text-sm">
+                <span className="font-medium text-[#5e87b8] block mb-1">
                   Vague bullet point detected
                 </span>
                 <p className="text-gray-700 mb-2">
@@ -300,7 +300,7 @@ export default function Resume() {
                     <Badge
                       key={kw}
                       variant="secondary"
-                      className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-50"
+                      className="bg-[#D6E6F2] text-[#5e87b8] border-[#B9D7EA] hover:bg-[#D6E6F2]"
                     >
                       {kw}
                     </Badge>

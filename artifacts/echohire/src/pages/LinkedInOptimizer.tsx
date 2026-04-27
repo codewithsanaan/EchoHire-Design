@@ -73,7 +73,7 @@ export default function LinkedInOptimizer() {
               <Button
                 type="button"
                 disabled={applying}
-                className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
+                className="bg-[#769FCD] hover:bg-[#5e87b8] text-white gap-2"
               >
                 {applying ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -97,7 +97,7 @@ export default function LinkedInOptimizer() {
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={handleApply}
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-[#769FCD] hover:bg-[#5e87b8]"
                 >
                   Yes, publish now
                 </AlertDialogAction>
@@ -138,7 +138,7 @@ export default function LinkedInOptimizer() {
         {/* Current Profile */}
         <Card className="shadow-sm border-gray-200 opacity-80">
           <CardContent className="p-0">
-            <div className="h-24 bg-gray-200 rounded-t-xl" />
+            <div className="h-24 bg-[#D6E6F2] rounded-t-xl" />
             <div className="px-6 pb-6 relative">
               <div className="w-20 h-20 rounded-full border-4 border-white bg-white -mt-10 mb-3 overflow-hidden">
                 <img
@@ -168,10 +168,10 @@ export default function LinkedInOptimizer() {
         </Card>
 
         {/* Optimized Profile */}
-        <Card className="shadow-md border-blue-200 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-500 to-cyan-400" />
+        <Card className="shadow-md border-[#B9D7EA] relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#769FCD] to-[#B9D7EA]" />
           <CardContent className="p-0">
-            <div className="h-24 bg-gradient-to-r from-blue-600 to-blue-800 rounded-t-xl relative overflow-hidden" />
+            <div className="h-24 bg-gradient-to-r from-[#5e87b8] to-[#4d77b3] rounded-t-xl relative overflow-hidden" />
             <div className="px-6 pb-6 relative">
               <div className="w-20 h-20 rounded-full border-4 border-white bg-white -mt-10 mb-3 overflow-hidden shadow-sm">
                 <img
@@ -180,7 +180,7 @@ export default function LinkedInOptimizer() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <Badge className="absolute top-4 right-6 bg-blue-100 text-blue-700 hover:bg-blue-100 border-none gap-1">
+              <Badge className="absolute top-4 right-6 bg-[#D6E6F2] text-[#5e87b8] hover:bg-[#D6E6F2] border-none gap-1">
                 <Sparkles className="w-3 h-3" /> AI Optimized
               </Badge>
               <h4 className="text-xl font-bold">Alex Johnson</h4>
@@ -211,7 +211,7 @@ export default function LinkedInOptimizer() {
                 Each suggestion is grounded in recruiter search behavior data.
               </p>
             </div>
-            <Badge variant="outline" className="bg-gray-50">
+            <Badge variant="outline" className="bg-[#F7FBFC]">
               {improvements.length} suggestions
             </Badge>
           </div>
@@ -219,9 +219,9 @@ export default function LinkedInOptimizer() {
             {improvements.map((item, i) => (
               <div
                 key={i}
-                className="flex gap-3 text-sm text-gray-700 bg-green-50/60 p-3 rounded-lg border border-green-100"
+                className="flex gap-3 text-sm text-gray-700 bg-[#D6E6F2]/40 p-3 rounded-lg border border-[#D6E6F2]"
               >
-                <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-[#769FCD] shrink-0 mt-0.5" />
                 <p>{item}</p>
               </div>
             ))}

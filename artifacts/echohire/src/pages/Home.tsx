@@ -14,34 +14,37 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#0B1120] text-white selection:bg-blue-500/30 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F7FBFC] text-slate-900 selection:bg-[#B9D7EA] overflow-x-hidden">
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#0B1120]/80 backdrop-blur-md">
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[#D6E6F2] bg-[#F7FBFC]/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight">
-            <div className="w-7 h-7 rounded bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center">
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-bold text-xl tracking-tight"
+          >
+            <div className="w-7 h-7 rounded bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center">
               <BrainCircuit className="w-4 h-4 text-white" />
             </div>
             EchoHire
           </Link>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-            <a href="#features" className="hover:text-white transition-colors">
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+            <a href="#features" className="hover:text-[#769FCD] transition-colors">
               Features
             </a>
-            <a href="#pricing" className="hover:text-white transition-colors">
+            <a href="#pricing" className="hover:text-[#769FCD] transition-colors">
               Pricing
             </a>
-            <Link href="/login" className="hover:text-white transition-colors">
+            <Link href="/login" className="hover:text-[#769FCD] transition-colors">
               Log in
             </Link>
             <Link href="/login">
-              <Button className="bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6">
+              <Button className="bg-[#769FCD] hover:bg-[#5e87b8] text-white rounded-full px-6">
                 Get Started
               </Button>
             </Link>
           </div>
           <Link href="/login" className="md:hidden">
-            <Button className="bg-blue-600 hover:bg-blue-500 text-white rounded-full px-5 h-9 text-sm">
+            <Button className="bg-[#769FCD] hover:bg-[#5e87b8] text-white rounded-full px-5 h-9 text-sm">
               Sign in
             </Button>
           </Link>
@@ -50,7 +53,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="pt-32 pb-24 px-6 max-w-7xl mx-auto relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#B9D7EA]/40 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="grid lg:grid-cols-2 gap-12 items-center relative z-10">
           <motion.div
@@ -61,17 +64,18 @@ export default function Home() {
           >
             <Badge
               variant="outline"
-              className="w-fit border-blue-500/30 text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full text-xs font-medium"
+              className="w-fit border-[#B9D7EA] text-[#5e87b8] bg-[#D6E6F2]/60 px-3 py-1 rounded-full text-xs font-medium"
             >
-              EchoHire 2.0 is now live <ChevronRight className="inline w-3 h-3 ml-1" />
+              EchoHire 2.0 is now live{" "}
+              <ChevronRight className="inline w-3 h-3 ml-1" />
             </Badge>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05]">
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] text-slate-900">
               Master your tech career with{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#769FCD] to-[#5e87b8]">
                 AI precision.
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-400 leading-relaxed max-w-lg">
+            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-lg">
               The platform to optimize your LinkedIn, master mock interviews,
               and tailor your resume with real-time AI feedback.
             </p>
@@ -79,7 +83,7 @@ export default function Home() {
               <Link href="/login">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white rounded-full px-8 h-12 text-base shadow-[0_0_20px_rgba(37,99,235,0.3)]"
+                  className="bg-[#769FCD] hover:bg-[#5e87b8] text-white rounded-full px-8 h-12 text-base shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)]"
                 >
                   Start for free
                 </Button>
@@ -88,25 +92,25 @@ export default function Home() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-gray-700 hover:bg-gray-800 text-gray-200 bg-transparent rounded-full px-8 h-12 text-base"
+                  className="border-[#B9D7EA] hover:bg-[#D6E6F2]/40 text-slate-700 bg-white rounded-full px-8 h-12 text-base"
                 >
                   View demo
                 </Button>
               </Link>
             </div>
-            <div className="flex items-center gap-4 mt-8 text-sm text-gray-500">
+            <div className="flex items-center gap-4 mt-8 text-sm text-slate-500">
               <div className="flex -space-x-2">
                 <img
                   src="/images/avatar-1.png"
                   alt="User"
-                  className="w-8 h-8 rounded-full border-2 border-[#0B1120] object-cover"
+                  className="w-8 h-8 rounded-full border-2 border-[#F7FBFC] object-cover"
                 />
                 <img
                   src="/images/avatar-2.png"
                   alt="User"
-                  className="w-8 h-8 rounded-full border-2 border-[#0B1120] object-cover"
+                  className="w-8 h-8 rounded-full border-2 border-[#F7FBFC] object-cover"
                 />
-                <div className="w-8 h-8 rounded-full border-2 border-[#0B1120] bg-gray-800 flex items-center justify-center text-xs">
+                <div className="w-8 h-8 rounded-full border-2 border-[#F7FBFC] bg-[#D6E6F2] text-[#5e87b8] flex items-center justify-center text-xs font-medium">
                   +2k
                 </div>
               </div>
@@ -120,8 +124,8 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent mix-blend-overlay z-10" />
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#D6E6F2] shadow-[0_30px_80px_-30px_rgba(118,159,205,0.45)] relative bg-white">
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#769FCD]/15 to-transparent mix-blend-multiply z-10" />
               <img
                 src="/images/hero-ai.png"
                 alt="AI Brain Visual"
@@ -133,13 +137,13 @@ export default function Home() {
       </section>
 
       {/* Feature highlights */}
-      <section id="features" className="py-20 px-6 border-t border-white/10">
+      <section id="features" className="py-20 px-6 border-t border-[#D6E6F2]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900">
               Everything you need to land the offer
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-slate-500 max-w-2xl mx-auto">
               Four interconnected tools, one career command center.
             </p>
           </div>
@@ -174,15 +178,17 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
               >
-                <Card className="bg-white/[0.03] border-white/10 hover:bg-white/[0.06] transition-colors h-full">
+                <Card className="bg-white border-[#D6E6F2] hover:border-[#B9D7EA] hover:shadow-[0_8px_28px_-12px_rgba(118,159,205,0.35)] transition-all h-full">
                   <CardContent className="p-6">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center mb-4">
                       <f.icon className="w-5 h-5 text-white" />
                     </div>
-                    <h3 className="text-white font-semibold text-lg mb-2">
+                    <h3 className="text-slate-900 font-semibold text-lg mb-2">
                       {f.title}
                     </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
+                    <p className="text-slate-500 text-sm leading-relaxed">
+                      {f.desc}
+                    </p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -192,39 +198,45 @@ export default function Home() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="py-24 px-6 border-t border-white/10 relative">
+      <section
+        id="pricing"
+        className="py-24 px-6 border-t border-[#D6E6F2] relative bg-gradient-to-b from-[#F7FBFC] to-[#D6E6F2]/30"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight text-slate-900">
               Simple, transparent pricing
             </h2>
-            <p className="text-gray-400 text-lg">
+            <p className="text-slate-500 text-lg">
               Invest in your career. Upgrade your toolset.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
             {/* Starter */}
-            <Card className="bg-[#111827] border-white/10 text-white shadow-none">
+            <Card className="bg-white border-[#D6E6F2] text-slate-900 shadow-sm">
               <CardContent className="p-8">
-                <h3 className="text-xl font-medium text-gray-300 mb-2">Starter</h3>
+                <h3 className="text-xl font-medium text-slate-600 mb-2">Starter</h3>
                 <div className="flex items-baseline gap-1 mb-6">
                   <span className="text-4xl font-bold">$49</span>
-                  <span className="text-gray-500">/month</span>
+                  <span className="text-slate-400">/month</span>
                 </div>
-                <ul className="space-y-4 mb-8 text-gray-400 text-sm">
+                <ul className="space-y-4 mb-8 text-slate-600 text-sm">
                   <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-500" /> 5 Mock Interviews/mo
+                    <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> 5 Mock
+                    Interviews/mo
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-500" /> Basic Resume Analysis
+                    <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Basic
+                    Resume Analysis
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-500" /> Standard AI Models
+                    <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Standard
+                    AI Models
                   </li>
                 </ul>
                 <Link href="/login">
-                  <Button className="w-full bg-white/10 hover:bg-white/20 text-white border-none">
+                  <Button className="w-full bg-[#D6E6F2] hover:bg-[#B9D7EA] text-[#5e87b8] border-none">
                     Choose Starter
                   </Button>
                 </Link>
@@ -233,38 +245,42 @@ export default function Home() {
 
             {/* Pro */}
             <motion.div whileHover={{ y: -5 }} className="relative">
-              <div className="absolute inset-0 bg-gradient-to-b from-blue-500 to-cyan-500 rounded-xl blur-md opacity-50" />
-              <Card className="bg-[#0B1120] border-blue-500/50 text-white relative z-10 scale-105 shadow-2xl">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#769FCD] to-[#B9D7EA] rounded-xl blur-xl opacity-40" />
+              <Card className="bg-white border-[#769FCD]/40 text-slate-900 relative z-10 scale-105 shadow-[0_20px_60px_-20px_rgba(118,159,205,0.55)]">
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#769FCD] to-[#B9D7EA] rounded-t-xl" />
                 <CardContent className="p-8">
                   <div className="flex justify-between items-center mb-2">
-                    <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                    <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#769FCD] to-[#5e87b8]">
                       Pro
                     </h3>
-                    <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30">
+                    <Badge className="bg-[#D6E6F2] text-[#5e87b8] border-[#B9D7EA]">
                       Recommended
                     </Badge>
                   </div>
                   <div className="flex items-baseline gap-1 mb-6">
-                    <span className="text-5xl font-bold">$99</span>
-                    <span className="text-gray-500">/month</span>
+                    <span className="text-5xl font-bold text-slate-900">$99</span>
+                    <span className="text-slate-400">/month</span>
                   </div>
-                  <ul className="space-y-4 mb-8 text-gray-300 text-sm">
+                  <ul className="space-y-4 mb-8 text-slate-700 text-sm">
                     <li className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-blue-400" /> Unlimited Mock Interviews
+                      <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Unlimited
+                      Mock Interviews
                     </li>
                     <li className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-blue-400" /> Advanced Resume Analysis
+                      <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Advanced
+                      Resume Analysis
                     </li>
                     <li className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-blue-400" /> LinkedIn Optimization
+                      <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> LinkedIn
+                      Optimization
                     </li>
                     <li className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-blue-400" /> GPT-4o & Claude 3.5 Models
+                      <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> GPT-4o &
+                      Claude 3.5 Models
                     </li>
                   </ul>
                   <Link href="/login">
-                    <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] border-none h-12">
+                    <Button className="w-full bg-[#769FCD] hover:bg-[#5e87b8] text-white shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)] border-none h-12">
                       Get Pro
                     </Button>
                   </Link>
@@ -273,26 +289,29 @@ export default function Home() {
             </motion.div>
 
             {/* Team */}
-            <Card className="bg-[#111827] border-white/10 text-white shadow-none">
+            <Card className="bg-white border-[#D6E6F2] text-slate-900 shadow-sm">
               <CardContent className="p-8">
-                <h3 className="text-xl font-medium text-gray-300 mb-2">Team</h3>
+                <h3 className="text-xl font-medium text-slate-600 mb-2">Team</h3>
                 <div className="flex items-baseline gap-1 mb-6">
                   <span className="text-4xl font-bold">$79</span>
-                  <span className="text-gray-500">/user/mo</span>
+                  <span className="text-slate-400">/user/mo</span>
                 </div>
-                <ul className="space-y-4 mb-8 text-gray-400 text-sm">
+                <ul className="space-y-4 mb-8 text-slate-600 text-sm">
                   <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-500" /> Everything in Pro
+                    <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Everything
+                    in Pro
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-500" /> Admin Dashboard
+                    <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Admin
+                    Dashboard
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-500" /> Team Analytics
+                    <CheckCircle2 className="w-5 h-5 text-[#769FCD]" /> Team
+                    Analytics
                   </li>
                 </ul>
                 <Link href="/login">
-                  <Button className="w-full bg-white/10 hover:bg-white/20 text-white border-none">
+                  <Button className="w-full bg-[#D6E6F2] hover:bg-[#B9D7EA] text-[#5e87b8] border-none">
                     Contact Sales
                   </Button>
                 </Link>
@@ -303,19 +322,19 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-6 border-t border-white/10">
+      <section className="py-20 px-6 border-t border-[#D6E6F2]">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
             Ready to land your next role?
           </h2>
-          <p className="text-gray-400 text-lg mb-8 max-w-xl mx-auto">
+          <p className="text-slate-500 text-lg mb-8 max-w-xl mx-auto">
             Sign in and explore the dashboard, mock interview studio, LinkedIn
             optimizer, and resume analyzer.
           </p>
           <Link href="/login">
             <Button
               size="lg"
-              className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white rounded-full px-8 h-12 text-base shadow-[0_0_20px_rgba(37,99,235,0.3)]"
+              className="bg-[#769FCD] hover:bg-[#5e87b8] text-white rounded-full px-8 h-12 text-base shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)]"
             >
               Get started — it's free
             </Button>
@@ -324,7 +343,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-white/10 text-center text-sm text-gray-500">
+      <footer className="py-12 border-t border-[#D6E6F2] text-center text-sm text-slate-500">
         <p>© {new Date().getFullYear()} EchoHire AI. All rights reserved.</p>
       </footer>
     </div>

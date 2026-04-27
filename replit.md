@@ -22,6 +22,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
   - Public: `/` (landing — hero + features + pricing), `/login` (auth split layout)
   - App (post-login): `/dashboard`, `/interview`, `/linkedin`, `/resume` — all sharing `AppLayout` (sidebar + topbar)
   - Stack: React + Vite + Tailwind v4 + wouter + Framer Motion + Recharts.
+  - Color palette (strict): `#F7FBFC` background, `#D6E6F2` light surface, `#B9D7EA` accent, `#769FCD` primary, `#5e87b8` primary-hover, `#2c4a6b`/`#3a5a7d` deep navy (video panel only). All status badges (success/warning/destructive) use palette tones — distinction comes from icons + copy, not color hue. Theme tokens live in `src/index.css`.
 
 ## Key Commands
 

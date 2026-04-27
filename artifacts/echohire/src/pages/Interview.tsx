@@ -115,14 +115,14 @@ export default function Interview() {
         <>
           <Badge
             variant="outline"
-            className="bg-blue-50 text-blue-700 border-blue-200 gap-1"
+            className="bg-[#D6E6F2]/50 text-[#5e87b8] border-[#B9D7EA] gap-1"
           >
             <Clock className="w-3 h-3" />
             12:34 elapsed
           </Badge>
           <Badge
             variant="outline"
-            className="bg-gray-50 text-gray-700 border-gray-200"
+            className="bg-[#F7FBFC] text-gray-700 border-gray-200"
           >
             Question 3 of 5
           </Badge>
@@ -136,7 +136,7 @@ export default function Interview() {
         className="grid lg:grid-cols-5 gap-5 h-[calc(100vh-260px)] min-h-[600px]"
       >
         {/* Video panel */}
-        <Card className="lg:col-span-2 shadow-sm border-gray-200 overflow-hidden flex flex-col bg-gray-950 relative">
+        <Card className="lg:col-span-2 shadow-sm border-[#D6E6F2] overflow-hidden flex flex-col bg-[#2c4a6b] relative">
           <div className="flex-1 relative">
             <img
               src="/images/avatar-1.png"
@@ -155,7 +155,7 @@ export default function Interview() {
             </div>
 
             {/* AI Interviewer Bubble */}
-            <div className="absolute top-4 right-4 w-28 h-36 rounded-lg overflow-hidden border-2 border-blue-500 shadow-2xl bg-gray-900">
+            <div className="absolute top-4 right-4 w-28 h-36 rounded-lg overflow-hidden border-2 border-[#769FCD] shadow-2xl bg-[#3a5a7d]">
               <img
                 src="/images/avatar-2.png"
                 alt="Echo, your AI interviewer"
@@ -170,12 +170,12 @@ export default function Interview() {
 
             {/* Live indicator */}
             <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur px-3 py-1.5 rounded-md">
-              <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-[#769FCD] animate-pulse" />
               <span className="text-xs text-white font-medium">LIVE</span>
             </div>
           </div>
 
-          <div className="p-4 bg-gray-900 border-t border-white/10 flex items-center justify-center gap-3">
+          <div className="p-4 bg-[#3a5a7d] border-t border-white/10 flex items-center justify-center gap-3">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -186,7 +186,7 @@ export default function Interview() {
                   aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
                   aria-pressed={!micOn}
                   className={`rounded-full border-white/20 text-white hover:bg-white/20 w-10 h-10 ${
-                    micOn ? "bg-white/10" : "bg-red-600/40 border-red-500/50"
+                    micOn ? "bg-white/10" : "bg-[#5e87b8]/40 border-[#5e87b8]/50"
                   }`}
                 >
                   {micOn ? (
@@ -211,7 +211,7 @@ export default function Interview() {
                   aria-label={videoOn ? "Turn off camera" : "Turn on camera"}
                   aria-pressed={!videoOn}
                   className={`rounded-full border-white/20 text-white hover:bg-white/20 w-10 h-10 ${
-                    videoOn ? "bg-white/10" : "bg-red-600/40 border-red-500/50"
+                    videoOn ? "bg-white/10" : "bg-[#5e87b8]/40 border-[#5e87b8]/50"
                   }`}
                 >
                   {videoOn ? (
@@ -245,7 +245,7 @@ export default function Interview() {
               <AlertDialogTrigger asChild>
                 <Button
                   type="button"
-                  className="rounded-full px-5 font-medium bg-red-600 hover:bg-red-700 text-white gap-2"
+                  className="rounded-full px-5 font-medium bg-[#5e87b8] hover:bg-[#4d77b3] text-white gap-2"
                 >
                   <PhoneOff className="w-4 h-4" /> End Interview
                 </Button>
@@ -262,7 +262,7 @@ export default function Interview() {
                   <AlertDialogCancel>Keep going</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={endInterview}
-                    className="bg-red-600 hover:bg-red-700"
+                    className="bg-[#5e87b8] hover:bg-[#4d77b3]"
                   >
                     End interview
                   </AlertDialogAction>
@@ -281,16 +281,16 @@ export default function Interview() {
                 Auto-saved · End-to-end encrypted
               </p>
             </div>
-            <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">
+            <Badge className="bg-[#D6E6F2]/50 text-[#5e87b8] border-[#B9D7EA] hover:bg-[#D6E6F2]/50">
               Recording
             </Badge>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 bg-gray-50/50">
+          <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 bg-[#F7FBFC]/50">
             {messages.map((m, i) =>
               m.from === "ai" ? (
                 <div key={i} className="flex gap-3 max-w-[85%]">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center shrink-0">
                     <BrainCircuit className="w-4 h-4 text-white" />
                   </div>
                   <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-800 shadow-sm">
@@ -310,9 +310,9 @@ export default function Interview() {
                     alt=""
                     className="w-8 h-8 rounded-full border object-cover shrink-0"
                   />
-                  <div className="bg-blue-600 text-white rounded-2xl rounded-tr-sm p-4 text-sm shadow-sm">
+                  <div className="bg-[#769FCD] text-white rounded-2xl rounded-tr-sm p-4 text-sm shadow-sm">
                     <p>{m.text}</p>
-                    <span className="text-[10px] text-blue-200 block mt-2">
+                    <span className="text-[10px] text-[#D6E6F2] block mt-2">
                       {m.time}
                     </span>
                   </div>
@@ -321,7 +321,7 @@ export default function Interview() {
             )}
             {sending && (
               <div className="flex gap-3 max-w-[85%]">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center shrink-0">
                   <BrainCircuit className="w-4 h-4 text-white" />
                 </div>
                 <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-500 shadow-sm flex items-center gap-2">
@@ -340,7 +340,7 @@ export default function Interview() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={sending}
-                className="pr-12 bg-gray-50 border-gray-200"
+                className="pr-12 bg-[#F7FBFC] border-gray-200"
               />
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -349,7 +349,7 @@ export default function Interview() {
                     size="icon"
                     disabled={!input.trim() || sending}
                     aria-label="Send response"
-                    className="absolute right-1 w-8 h-8 rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+                    className="absolute right-1 w-8 h-8 rounded-md bg-[#769FCD] hover:bg-[#5e87b8] disabled:opacity-50"
                   >
                     {sending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

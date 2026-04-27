@@ -93,7 +93,7 @@ export function AppLayout({
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-gray-50 text-gray-900">
+    <div className="min-h-screen flex bg-[#F7FBFC] text-slate-900">
       {/* Sidebar */}
       <aside
         className="w-64 border-r bg-white flex-col hidden md:flex shrink-0 sticky top-0 h-screen"
@@ -121,8 +121,8 @@ export function AppLayout({
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-[#D6E6F2] text-[#5e87b8]"
+                    : "text-slate-600 hover:bg-[#F7FBFC]"
                 }`}
               >
                 <item.icon className="w-4 h-4" />
@@ -134,20 +134,20 @@ export function AppLayout({
         <div className="p-4 border-t flex flex-col gap-1">
           <button
             type="button"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-[#F7FBFC]"
           >
             <Settings className="w-4 h-4" /> Settings
           </button>
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-[#F7FBFC]"
           >
             <HelpCircle className="w-4 h-4" /> Help & Support
           </button>
           <Link
             href="/"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-[#F7FBFC]"
           >
             <LogOut className="w-4 h-4" /> Log out
           </Link>
@@ -160,13 +160,13 @@ export function AppLayout({
         <header className="h-16 border-b bg-white px-6 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-3 flex-1 max-w-md">
             <div className="relative w-full">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <Input
                 placeholder="Search interviews, resumes, jobs..."
                 aria-label="Search"
-                className="pl-9 pr-16 bg-gray-50 border-gray-200 h-9"
+                className="pl-9 pr-16 bg-[#F7FBFC] border-[#D6E6F2] h-9 focus-visible:ring-[#769FCD]"
               />
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 text-[10px] text-gray-400 pointer-events-none">
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 text-[10px] text-slate-400 pointer-events-none">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
               </span>
@@ -178,13 +178,13 @@ export function AppLayout({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="text-gray-500 relative"
+                  className="text-slate-500 hover:text-[#769FCD] relative"
                   aria-label="Notifications (3 new)"
                 >
                   <Bell className="w-4 h-4" />
                   <span
                     aria-hidden="true"
-                    className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-red-500"
+                    className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#769FCD]"
                   />
                 </Button>
               </TooltipTrigger>
@@ -195,7 +195,7 @@ export function AppLayout({
                 <button
                   type="button"
                   aria-label="Account menu — Alex Johnson"
-                  className="w-8 h-8 rounded-full overflow-hidden border focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+                  className="w-8 h-8 rounded-full overflow-hidden border focus-visible:ring-2 focus-visible:ring-[#769FCD] focus-visible:outline-none"
                 >
                   <img
                     src="/images/avatar-1.png"
@@ -213,16 +213,16 @@ export function AppLayout({
         {currentNav && (
           <nav
             aria-label="Breadcrumb"
-            className="px-8 pt-5 flex items-center gap-1.5 text-xs text-gray-500"
+            className="px-8 pt-5 flex items-center gap-1.5 text-xs text-slate-500"
           >
             <Link
               href="/dashboard"
-              className="flex items-center gap-1 hover:text-gray-900 transition-colors"
+              className="flex items-center gap-1 hover:text-[#769FCD] transition-colors"
             >
               <Home className="w-3 h-3" /> Home
             </Link>
-            <ChevronRight className="w-3 h-3 text-gray-300" />
-            <span aria-current="page" className="text-gray-900 font-medium">
+            <ChevronRight className="w-3 h-3 text-[#B9D7EA]" />
+            <span aria-current="page" className="text-slate-900 font-medium">
               {currentNav.label}
             </span>
           </nav>
@@ -247,7 +247,7 @@ export function AppLayout({
           <button
             type="button"
             aria-label="Open help"
-            className="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg flex items-center justify-center transition-colors"
+            className="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-[#769FCD] hover:bg-[#5e87b8] text-white shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)] flex items-center justify-center transition-colors"
           >
             <HelpCircle className="w-5 h-5" />
           </button>
