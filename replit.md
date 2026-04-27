@@ -18,7 +18,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **echohire** (`/`) — Single-page showcase recreating the EchoHire AI career platform design. 7 sections: hero, pricing, auth, dashboard analytics, interview chat, LinkedIn optimization, resume analysis. Built with React + Vite + Tailwind v4 + Framer Motion + Recharts.
+- **echohire** (`/`) — Multi-page recreation of the EchoHire AI career platform.
+  - Public: `/` (landing — hero + features + pricing), `/login` (auth split layout)
+  - App (post-login): `/dashboard`, `/interview`, `/linkedin`, `/resume` — all sharing `AppLayout` (sidebar + topbar)
+  - Stack: React + Vite + Tailwind v4 + wouter + Framer Motion + Recharts.
 
 ## Key Commands
 

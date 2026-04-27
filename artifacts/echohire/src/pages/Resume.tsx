@@ -1,0 +1,231 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle2, Upload, Download, AlertCircle } from "lucide-react";
+import { AppLayout } from "@/components/AppLayout";
+
+export default function Resume() {
+  return (
+    <AppLayout
+      title="Resume Analysis"
+      subtitle="Senior Frontend Engineer at Vercel · Match score updated 2 min ago"
+      actions={
+        <>
+          <Button variant="outline" className="gap-2">
+            <Upload className="w-4 h-4" /> Upload new
+          </Button>
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
+            <Download className="w-4 h-4" /> Export PDF
+          </Button>
+        </>
+      }
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="grid lg:grid-cols-5 gap-5"
+      >
+        {/* Resume Document */}
+        <Card className="lg:col-span-3 shadow-sm border-gray-200 overflow-hidden">
+          <CardContent className="p-8 bg-gray-100 flex items-start justify-center min-h-[700px]">
+            <div className="bg-white w-full max-w-[520px] shadow-lg rounded-sm p-10 border border-gray-200">
+              <div className="text-center border-b border-gray-300 pb-4 mb-5">
+                <h1 className="text-2xl font-serif font-bold text-gray-900 tracking-wide">
+                  ALEX JOHNSON
+                </h1>
+                <p className="text-xs text-gray-600 mt-1">
+                  alex@example.com · San Francisco, CA · github.com/alexj
+                </p>
+              </div>
+
+              <div className="mb-5">
+                <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider mb-2 border-b border-gray-200 pb-1">
+                  Experience
+                </h2>
+
+                <div className="mb-3">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h3 className="text-sm font-semibold text-gray-900">
+                      Software Engineer — TechCorp
+                    </h3>
+                    <span className="text-xs text-gray-600">2020 - Present</span>
+                  </div>
+                  <ul className="list-disc pl-4 text-xs text-gray-700 space-y-1.5">
+                    <li>
+                      <span className="bg-green-100/70 px-1 rounded">
+                        Spearheaded migration of legacy monolith to React/Next.js
+                        micro-frontends, improving LCP by 45%.
+                      </span>
+                    </li>
+                    <li>
+                      Developed a reusable UI component library used by 4 product
+                      teams.
+                    </li>
+                    <li>
+                      <span className="border-b-2 border-dashed border-red-400">
+                        Worked on the backend API using Node.js and Express.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="mb-3">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h3 className="text-sm font-semibold text-gray-900">
+                      Junior Developer — StartupHub
+                    </h3>
+                    <span className="text-xs text-gray-600">2018 - 2020</span>
+                  </div>
+                  <ul className="list-disc pl-4 text-xs text-gray-700 space-y-1.5">
+                    <li>Built customer dashboards in React for B2B clients.</li>
+                    <li>
+                      Implemented design system tokens that reduced design-to-dev
+                      handoff time.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mb-5">
+                <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider mb-2 border-b border-gray-200 pb-1">
+                  Education
+                </h2>
+                <div className="flex justify-between items-baseline">
+                  <h3 className="text-sm font-semibold text-gray-900">
+                    B.S. Computer Science — UC Berkeley
+                  </h3>
+                  <span className="text-xs text-gray-600">2014 - 2018</span>
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider mb-2 border-b border-gray-200 pb-1">
+                  Skills
+                </h2>
+                <p className="text-xs text-gray-700 leading-relaxed">
+                  <span className="font-semibold">Frontend:</span> React, TypeScript,
+                  Next.js, Tailwind CSS, Redux
+                  <br />
+                  <span className="font-semibold">Backend:</span> Node.js, Express,
+                  PostgreSQL
+                  <br />
+                  <span className="font-semibold">Tools:</span> Git, Docker, AWS,
+                  CI/CD
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Analysis Panel */}
+        <Card className="lg:col-span-2 shadow-sm border-gray-200">
+          <CardContent className="p-6 flex flex-col gap-5">
+            <div>
+              <h3 className="text-lg font-bold tracking-tight">Analysis & Insights</h3>
+              <p className="text-xs text-gray-500 mt-1">
+                Tailored to: Senior Frontend Engineer · Vercel
+              </p>
+            </div>
+
+            <div className="flex items-center gap-5 p-5 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border border-blue-100">
+              <div className="relative w-24 h-24 shrink-0">
+                <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                  <circle
+                    className="text-gray-200 stroke-current"
+                    strokeWidth="8"
+                    cx="50"
+                    cy="50"
+                    r="40"
+                    fill="transparent"
+                  />
+                  <circle
+                    className="text-blue-600 stroke-current drop-shadow-[0_0_8px_rgba(37,99,235,0.4)]"
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                    cx="50"
+                    cy="50"
+                    r="40"
+                    fill="transparent"
+                    strokeDasharray="251.2"
+                    strokeDashoffset="30.14"
+                  />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-900">
+                    88<span className="text-sm">%</span>
+                  </span>
+                </div>
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">Strong Match</h4>
+                <p className="text-sm text-gray-600 mt-1">
+                  Your resume aligns well with the role, but a few targeted edits
+                  will push you over 95%.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h5 className="flex items-center gap-2 text-sm font-semibold text-green-700 mb-3">
+                <CheckCircle2 className="w-4 h-4" /> Strengths
+              </h5>
+              <ul className="text-sm text-gray-600 space-y-2">
+                <li className="flex gap-2">
+                  <div className="w-1 h-1 rounded-full bg-gray-400 mt-2 shrink-0" />
+                  Excellent use of quantifiable metrics (45% LCP improvement).
+                </li>
+                <li className="flex gap-2">
+                  <div className="w-1 h-1 rounded-full bg-gray-400 mt-2 shrink-0" />
+                  Strong alignment with required tech stack (React, Next.js).
+                </li>
+                <li className="flex gap-2">
+                  <div className="w-1 h-1 rounded-full bg-gray-400 mt-2 shrink-0" />
+                  Clean, scannable structure with clear hierarchy.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 className="flex items-center gap-2 text-sm font-semibold text-red-600 mb-3">
+                <AlertCircle className="w-4 h-4" /> Action Items
+              </h5>
+              <div className="bg-red-50 p-4 rounded-lg border border-red-100 text-sm">
+                <span className="font-medium text-red-800 block mb-1">
+                  Vague bullet point detected
+                </span>
+                <p className="text-gray-700 mb-2">
+                  "Worked on the backend API..." is weak.
+                </p>
+                <p className="text-gray-900">
+                  <span className="font-medium">Try instead:</span> "Architected
+                  RESTful APIs in Node.js to support 50k+ daily active users."
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h5 className="text-sm font-semibold text-gray-900 mb-3">
+                Missing Keywords
+              </h5>
+              <div className="flex flex-wrap gap-2">
+                {["GraphQL", "WebSockets", "Jest", "Edge Functions", "RSC"].map(
+                  (kw) => (
+                    <Badge
+                      key={kw}
+                      variant="secondary"
+                      className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-50"
+                    >
+                      {kw}
+                    </Badge>
+                  )
+                )}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </AppLayout>
+  );
+}
