@@ -1,4 +1,5 @@
-import { Link } from "wouter";
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,9 +11,37 @@ import {
   Sparkles,
   Shield,
   Zap,
+  Loader2,
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+type PlanId = "starter" | "pro" | "team";
+
+const PLAN_DETAILS: Record<PlanId, { name: string; price: string }> = {
+  starter: { name: "Starter", price: "$49/mo" },
+  pro: { name: "Pro", price: "$99/mo" },
+  team: { name: "Team", price: "$79/user/mo" },
+};
 
 export default function Home() {
+  const { toast } = useToast();
+  const [, navigate] = useLocation();
+  const [purchasing, setPurchasing] = useState<PlanId | null>(null);
+
+  const handlePurchase = (plan: PlanId) => {
+    if (purchasing) return;
+    setPurchasing(plan);
+    const details = PLAN_DETAILS[plan];
+    window.setTimeout(() => {
+      setPurchasing(null);
+      toast({
+        title: `${details.name} bundle purchased`,
+        description: `Your ${details.name} plan (${details.price}) is now active. Redirecting to your dashboard.`,
+      });
+      window.setTimeout(() => navigate("/dashboard"), 900);
+    }, 1600);
+  };
+
   return (
     <div className="min-h-screen bg-[#F7FBFC] text-slate-900 selection:bg-[#B9D7EA] overflow-x-hidden">
       {/* Navbar */}
@@ -235,11 +264,21 @@ export default function Home() {
                     AI Models
                   </li>
                 </ul>
-                <Link href="/login">
-                  <Button className="w-full bg-[#D6E6F2] hover:bg-[#B9D7EA] text-[#5e87b8] border-none">
-                    Choose Starter
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handlePurchase("starter")}
+                  disabled={purchasing !== null}
+                  aria-busy={purchasing === "starter"}
+                  className="w-full bg-[#D6E6F2] hover:bg-[#B9D7EA] text-[#5e87b8] border-none disabled:opacity-90"
+                >
+                  {purchasing === "starter" ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Processing…
+                    </>
+                  ) : (
+                    "Choose Starter"
+                  )}
+                </Button>
               </CardContent>
             </Card>
 
@@ -279,11 +318,21 @@ export default function Home() {
                       Claude 3.5 Models
                     </li>
                   </ul>
-                  <Link href="/login">
-                    <Button className="w-full bg-[#769FCD] hover:bg-[#5e87b8] text-white shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)] border-none h-12">
-                      Get Pro
-                    </Button>
-                  </Link>
+                  <Button
+                    onClick={() => handlePurchase("pro")}
+                    disabled={purchasing !== null}
+                    aria-busy={purchasing === "pro"}
+                    className="w-full bg-[#769FCD] hover:bg-[#5e87b8] text-white shadow-[0_8px_24px_-8px_rgba(118,159,205,0.55)] border-none h-12 disabled:opacity-90"
+                  >
+                    {purchasing === "pro" ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Processing your bundle…
+                      </>
+                    ) : (
+                      "Get Pro"
+                    )}
+                  </Button>
                 </CardContent>
               </Card>
             </motion.div>
@@ -310,11 +359,21 @@ export default function Home() {
                     Analytics
                   </li>
                 </ul>
-                <Link href="/login">
-                  <Button className="w-full bg-[#D6E6F2] hover:bg-[#B9D7EA] text-[#5e87b8] border-none">
-                    Contact Sales
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handlePurchase("team")}
+                  disabled={purchasing !== null}
+                  aria-busy={purchasing === "team"}
+                  className="w-full bg-[#D6E6F2] hover:bg-[#B9D7EA] text-[#5e87b8] border-none disabled:opacity-90"
+                >
+                  {purchasing === "team" ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Processing…
+                    </>
+                  ) : (
+                    "Choose Team"
+                  )}
+                </Button>
               </CardContent>
             </Card>
           </div>
