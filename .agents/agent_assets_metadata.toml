@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "7Jd9b2nXfwdrs_Md09odh"
+uri = "file://artifacts/echohire/public/images/hero-ai.png"
+type = "image"
+title = "Glowing AI brain neural network"
+
+[[generated]]
+id = "A2Hd0cv1Ptw5SyoI3LvO2"
+uri = "file://artifacts/echohire/public/images/auth-bg.png"
+type = "image"
+title = "Futuristic robotic hand abstract"
+
+[[generated]]
+id = "hMsopeEyornAtNkztWuvs"
+uri = "file://artifacts/echohire/public/images/avatar-1.png"
+type = "image"
+title = "Professional developer headshot"
+
+[[generated]]
+id = "z-xlJX4hxVWOBD4V_i2TX"
+uri = "file://artifacts/echohire/public/images/avatar-2.png"
+type = "image"
+title = "Professional tech recruiter headshot"

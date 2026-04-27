@@ -16,6 +16,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+- **echohire** (`/`) — Single-page showcase recreating the EchoHire AI career platform design. 7 sections: hero, pricing, auth, dashboard analytics, interview chat, LinkedIn optimization, resume analysis. Built with React + Vite + Tailwind v4 + Framer Motion + Recharts.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
