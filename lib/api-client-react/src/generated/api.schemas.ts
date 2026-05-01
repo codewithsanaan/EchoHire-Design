@@ -8,3 +8,213 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface AuthUser {
+  id: string;
+  /** @nullable */
+  email: string | null;
+  /** @nullable */
+  firstName: string | null;
+  /** @nullable */
+  lastName: string | null;
+  /** @nullable */
+  profileImageUrl: string | null;
+}
+
+export interface AuthUserEnvelope {
+  user: AuthUser | null;
+}
+
+export interface ErrorEnvelope {
+  error: string;
+}
+
+export type JobApplicationStatus =
+  (typeof JobApplicationStatus)[keyof typeof JobApplicationStatus];
+
+export const JobApplicationStatus = {
+  wishlist: "wishlist",
+  applied: "applied",
+  interview: "interview",
+  offer: "offer",
+  rejected: "rejected",
+} as const;
+
+export interface JobApplication {
+  id: number;
+  userId: string;
+  company: string;
+  role: string;
+  status: JobApplicationStatus;
+  /** @nullable */
+  url?: string | null;
+  /** @nullable */
+  notes?: string | null;
+  /** @nullable */
+  salary?: string | null;
+  /** @nullable */
+  appliedAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type CreateJobRequestStatus =
+  (typeof CreateJobRequestStatus)[keyof typeof CreateJobRequestStatus];
+
+export const CreateJobRequestStatus = {
+  wishlist: "wishlist",
+  applied: "applied",
+  interview: "interview",
+  offer: "offer",
+  rejected: "rejected",
+} as const;
+
+export interface CreateJobRequest {
+  company: string;
+  role: string;
+  status?: CreateJobRequestStatus;
+  url?: string;
+  notes?: string;
+  salary?: string;
+}
+
+export type UpdateJobRequestStatus =
+  (typeof UpdateJobRequestStatus)[keyof typeof UpdateJobRequestStatus];
+
+export const UpdateJobRequestStatus = {
+  wishlist: "wishlist",
+  applied: "applied",
+  interview: "interview",
+  offer: "offer",
+  rejected: "rejected",
+} as const;
+
+export interface UpdateJobRequest {
+  company?: string;
+  role?: string;
+  status?: UpdateJobRequestStatus;
+  url?: string;
+  notes?: string;
+  salary?: string;
+}
+
+export type InterviewSessionStatus =
+  (typeof InterviewSessionStatus)[keyof typeof InterviewSessionStatus];
+
+export const InterviewSessionStatus = {
+  scheduled: "scheduled",
+  in_progress: "in_progress",
+  completed: "completed",
+} as const;
+
+export interface InterviewSession {
+  id: number;
+  userId: string;
+  role: string;
+  /** @nullable */
+  company?: string | null;
+  status: InterviewSessionStatus;
+  /** @nullable */
+  score?: number | null;
+  /** @nullable */
+  durationSecs?: number | null;
+  /** @nullable */
+  feedback?: string | null;
+  createdAt: string;
+  /** @nullable */
+  completedAt?: string | null;
+}
+
+export interface CreateInterviewRequest {
+  role: string;
+  company?: string;
+}
+
+export interface CompleteInterviewRequest {
+  score: number;
+  durationSecs: number;
+  feedback?: string;
+  transcript?: string;
+}
+
+export type NotificationType =
+  (typeof NotificationType)[keyof typeof NotificationType];
+
+export const NotificationType = {
+  interview_ready: "interview_ready",
+  resume_feedback: "resume_feedback",
+  job_match: "job_match",
+  system: "system",
+} as const;
+
+export interface Notification {
+  id: number;
+  userId: string;
+  type: NotificationType;
+  title: string;
+  body: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface MobileTokenExchangeRequest {
+  code: string;
+  code_verifier: string;
+  redirect_uri: string;
+  state: string;
+  nonce?: string;
+}
+
+export interface MobileTokenExchangeSuccess {
+  token: string;
+}
+
+export interface LogoutSuccess {
+  success: boolean;
+}
+
+/**
+ * Not authenticated
+ */
+export type UnauthorizedResponse = ErrorEnvelope;
+
+/**
+ * Resource not found
+ */
+export type NotFoundResponse = ErrorEnvelope;
+
+export type AuthorizationSessionHeaderParameter = string;
+
+export type BeginBrowserLoginParams = {
+  returnTo?: string;
+};
+
+export type HandleBrowserLoginCallbackParams = {
+  code?: string;
+  state?: string;
+  iss?: string;
+};
+
+export type ListJobs200 = {
+  jobs: JobApplication[];
+};
+
+export type DeleteJob200 = {
+  success: boolean;
+};
+
+export type ListInterviews200 = {
+  interviews: InterviewSession[];
+};
+
+export type ListNotifications200 = {
+  notifications: Notification[];
+};
+
+export type MarkNotificationRead200 = {
+  success: boolean;
+};
+
+export type MarkAllNotificationsRead200 = {
+  success: boolean;
+};

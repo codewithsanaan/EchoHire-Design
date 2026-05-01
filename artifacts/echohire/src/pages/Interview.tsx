@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,35 @@ type Msg = {
   from: "ai" | "me";
   text: string;
   time: string;
+  typing?: boolean;
 };
+
+const AI_FOLLOWUPS = [
+  "Interesting approach. How would you handle the edge case where items have variable and unpredictable heights?",
+  "Good point. Can you walk me through how you'd architect the state management layer for a large-scale React app with 50+ routes?",
+  "Nice. Now consider a scenario where you need to share real-time state between browser tabs — what pattern would you use?",
+  "That makes sense. How do you decide between server-side rendering and client-side rendering for a content-heavy dashboard?",
+  "Solid. Let's talk performance budgets — how do you measure and enforce Core Web Vitals in a CI pipeline?",
+];
+
+let aiResponseIndex = 0;
+
+function typewriter(
+  full: string,
+  onUpdate: (partial: string) => void,
+  onDone: () => void,
+) {
+  let i = 0;
+  const id = setInterval(() => {
+    i++;
+    onUpdate(full.slice(0, i));
+    if (i >= full.length) {
+      clearInterval(id);
+      onDone();
+    }
+  }, 18);
+  return () => clearInterval(id);
+}
 
 const initialMessages: Msg[] = [
   {
@@ -75,28 +103,48 @@ export default function Interview() {
   const [messages, setMessages] = useState<Msg[]>(initialMessages);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [isThinking, setIsThinking] = useState(false);
   const [micOn, setMicOn] = useState(true);
   const [videoOn, setVideoOn] = useState(true);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = async (e: React.FormEvent) => {
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isThinking]);
+
+  const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || sending) return;
     const text = input.trim();
-    setMessages((prev) => [
-      ...prev,
-      {
-        from: "me",
-        text,
-        time: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      },
-    ]);
+    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    setMessages((prev) => [...prev, { from: "me", text, time: now }]);
     setInput("");
     setSending(true);
-    await new Promise((r) => setTimeout(r, 600));
-    setSending(false);
+    setIsThinking(true);
+
+    const delay = 900 + Math.random() * 700;
+    setTimeout(() => {
+      setIsThinking(false);
+      const response = AI_FOLLOWUPS[aiResponseIndex % AI_FOLLOWUPS.length];
+      aiResponseIndex++;
+      const aiTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setMessages((prev) => [...prev, { from: "ai", text: "", time: aiTime, typing: true }]);
+
+      typewriter(
+        response,
+        (partial) => {
+          setMessages((prev) =>
+            prev.map((m, i) => (i === prev.length - 1 ? { ...m, text: partial } : m)),
+          );
+        },
+        () => {
+          setMessages((prev) =>
+            prev.map((m, i) => (i === prev.length - 1 ? { ...m, typing: false } : m)),
+          );
+          setSending(false);
+        },
+      );
+    }, delay);
   };
 
   const endInterview = () => {
@@ -293,11 +341,14 @@ export default function Interview() {
                   <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center shrink-0">
                     <BrainCircuit className="w-4 h-4 text-white" />
                   </div>
-                  <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-800 shadow-sm">
-                    <p>{m.text}</p>
-                    <span className="text-[10px] text-gray-400 block mt-2">
-                      {m.time}
-                    </span>
+                  <div className="bg-white border border-[#D6E6F2] rounded-2xl rounded-tl-sm p-4 text-sm text-slate-800 shadow-sm">
+                    <p>
+                      {m.text}
+                      {m.typing && (
+                        <span className="inline-block w-0.5 h-3.5 bg-[#769FCD] animate-pulse ml-0.5 align-middle" />
+                      )}
+                    </p>
+                    <span className="text-[10px] text-slate-400 block mt-2">{m.time}</span>
                   </div>
                 </div>
               ) : (
@@ -319,17 +370,28 @@ export default function Interview() {
                 </div>
               )
             )}
-            {sending && (
-              <div className="flex gap-3 max-w-[85%]">
+            {isThinking && (
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex gap-3 max-w-[85%]"
+              >
                 <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#769FCD] to-[#B9D7EA] flex items-center justify-center shrink-0">
                   <BrainCircuit className="w-4 h-4 text-white" />
                 </div>
-                <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-500 shadow-sm flex items-center gap-2">
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  Echo is thinking...
+                <div className="bg-white border border-[#D6E6F2] rounded-2xl rounded-tl-sm px-5 py-4 shadow-sm flex items-center gap-1.5">
+                  {[0, 0.18, 0.36].map((delay) => (
+                    <motion.span
+                      key={delay}
+                      className="w-1.5 h-1.5 rounded-full bg-[#769FCD]"
+                      animate={{ y: [0, -5, 0], opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 0.8, repeat: Infinity, delay }}
+                    />
+                  ))}
                 </div>
-              </div>
+              </motion.div>
             )}
+            <div ref={bottomRef} />
           </div>
 
           <form onSubmit={handleSend} className="p-4 border-t bg-white shrink-0">

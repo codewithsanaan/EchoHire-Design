@@ -8,9 +8,19 @@ import Dashboard from "@/pages/Dashboard";
 import Interview from "@/pages/Interview";
 import LinkedInOptimizer from "@/pages/LinkedInOptimizer";
 import Resume from "@/pages/Resume";
+import Jobs from "@/pages/Jobs";
+import Settings from "@/pages/Settings";
+import Notifications from "@/pages/Notifications";
 import NotFound from "@/pages/not-found";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: 1,
+    },
+  },
+});
 
 function Router() {
   return (
@@ -21,6 +31,9 @@ function Router() {
       <Route path="/interview" component={Interview} />
       <Route path="/linkedin" component={LinkedInOptimizer} />
       <Route path="/resume" component={Resume} />
+      <Route path="/jobs" component={Jobs} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/notifications" component={Notifications} />
       <Route component={NotFound} />
     </Switch>
   );

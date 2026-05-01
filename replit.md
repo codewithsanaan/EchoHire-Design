@@ -18,11 +18,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **echohire** (`/`) — Multi-page recreation of the EchoHire AI career platform.
-  - Public: `/` (landing — hero + features + pricing), `/login` (auth split layout)
-  - App (post-login): `/dashboard`, `/interview`, `/linkedin`, `/resume` — all sharing `AppLayout` (sidebar + topbar)
-  - Stack: React + Vite + Tailwind v4 + wouter + Framer Motion + Recharts.
-  - Color palette (strict): `#F7FBFC` background, `#D6E6F2` light surface, `#B9D7EA` accent, `#769FCD` primary, `#5e87b8` primary-hover, `#2c4a6b`/`#3a5a7d` deep navy (video panel only). All status badges (success/warning/destructive) use palette tones — distinction comes from icons + copy, not color hue. Theme tokens live in `src/index.css`.
+- **echohire** (`/`) — Multi-page AI career platform built with full Replit Auth, DB, and API.
+  - Public: `/` (landing — hero + features + pricing + purchase flow), `/login` (Replit OIDC auth)
+  - App (post-login): `/dashboard`, `/interview`, `/linkedin`, `/resume`, `/jobs`, `/notifications`, `/settings` — all sharing `AppLayout` (sidebar + topbar with live notification badge, user avatar, logout)
+  - Features: Kanban job tracker (CRUD via API), typewriter AI interview responses with thinking animation + auto-scroll, notification list with mark-read, settings page (profile / notifications / plan / security tabs)
+  - Stack: React + Vite + Tailwind v4 + wouter + Framer Motion + Recharts + shadcn/ui.
+  - Auth: Replit OIDC (`/api/login` → `/api/callback`), `useAuth()` from `@workspace/replit-auth-web`, `requireAuth` middleware on all protected routes.
+  - DB: PostgreSQL via Drizzle ORM — `sessions`, `users`, `job_applications`, `interview_sessions`, `notifications` tables. Schema in `lib/db/src/schema/`.
+  - Color palette (strict): `#F7FBFC` background, `#D6E6F2` light surface, `#B9D7EA` accent, `#769FCD` primary, `#5e87b8` primary-hover, `#2c4a6b`/`#3a5a7d` deep navy (video panel only). Theme tokens live in `src/index.css`.
 
 ## Key Commands
 

@@ -14,3 +14,225 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Get the currently authenticated user
+ */
+export const GetCurrentAuthUserHeader = zod.object({
+  Authorization: zod.string().optional(),
+});
+
+export const GetCurrentAuthUserResponse = zod.object({
+  user: zod.union([
+    zod.object({
+      id: zod.string(),
+      email: zod.string().nullable(),
+      firstName: zod.string().nullable(),
+      lastName: zod.string().nullable(),
+      profileImageUrl: zod.string().nullable(),
+    }),
+    zod.null(),
+  ]),
+});
+
+/**
+ * @summary Start the browser OIDC login flow
+ */
+export const BeginBrowserLoginQueryParams = zod.object({
+  returnTo: zod.coerce.string().optional(),
+});
+
+/**
+ * @summary Complete the browser OIDC login flow
+ */
+export const HandleBrowserLoginCallbackQueryParams = zod.object({
+  code: zod.coerce.string().optional(),
+  state: zod.coerce.string().optional(),
+  iss: zod.coerce.string().optional(),
+});
+
+/**
+ * @summary Clear the session and begin OIDC logout
+ */
+export const LogoutBrowserSessionHeader = zod.object({
+  Authorization: zod.string().optional(),
+});
+
+/**
+ * @summary List all job applications for the current user
+ */
+export const ListJobsResponse = zod.object({
+  jobs: zod.array(
+    zod.object({
+      id: zod.number(),
+      userId: zod.string(),
+      company: zod.string(),
+      role: zod.string(),
+      status: zod.enum([
+        "wishlist",
+        "applied",
+        "interview",
+        "offer",
+        "rejected",
+      ]),
+      url: zod.string().nullish(),
+      notes: zod.string().nullish(),
+      salary: zod.string().nullish(),
+      appliedAt: zod.coerce.date().nullish(),
+      createdAt: zod.coerce.date(),
+      updatedAt: zod.coerce.date(),
+    }),
+  ),
+});
+
+/**
+ * @summary Create a new job application
+ */
+export const CreateJobBody = zod.object({
+  company: zod.string(),
+  role: zod.string(),
+  status: zod
+    .enum(["wishlist", "applied", "interview", "offer", "rejected"])
+    .optional(),
+  url: zod.string().optional(),
+  notes: zod.string().optional(),
+  salary: zod.string().optional(),
+});
+
+/**
+ * @summary Update a job application
+ */
+export const UpdateJobParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateJobBody = zod.object({
+  company: zod.string().optional(),
+  role: zod.string().optional(),
+  status: zod
+    .enum(["wishlist", "applied", "interview", "offer", "rejected"])
+    .optional(),
+  url: zod.string().optional(),
+  notes: zod.string().optional(),
+  salary: zod.string().optional(),
+});
+
+export const UpdateJobResponse = zod.object({
+  id: zod.number(),
+  userId: zod.string(),
+  company: zod.string(),
+  role: zod.string(),
+  status: zod.enum(["wishlist", "applied", "interview", "offer", "rejected"]),
+  url: zod.string().nullish(),
+  notes: zod.string().nullish(),
+  salary: zod.string().nullish(),
+  appliedAt: zod.coerce.date().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a job application
+ */
+export const DeleteJobParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteJobResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List interview sessions for the current user
+ */
+export const ListInterviewsResponse = zod.object({
+  interviews: zod.array(
+    zod.object({
+      id: zod.number(),
+      userId: zod.string(),
+      role: zod.string(),
+      company: zod.string().nullish(),
+      status: zod.enum(["scheduled", "in_progress", "completed"]),
+      score: zod.number().nullish(),
+      durationSecs: zod.number().nullish(),
+      feedback: zod.string().nullish(),
+      createdAt: zod.coerce.date(),
+      completedAt: zod.coerce.date().nullish(),
+    }),
+  ),
+});
+
+/**
+ * @summary Create a new interview session
+ */
+export const CreateInterviewBody = zod.object({
+  role: zod.string(),
+  company: zod.string().optional(),
+});
+
+/**
+ * @summary Mark an interview as completed with results
+ */
+export const CompleteInterviewParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const CompleteInterviewBody = zod.object({
+  score: zod.number(),
+  durationSecs: zod.number(),
+  feedback: zod.string().optional(),
+  transcript: zod.string().optional(),
+});
+
+export const CompleteInterviewResponse = zod.object({
+  id: zod.number(),
+  userId: zod.string(),
+  role: zod.string(),
+  company: zod.string().nullish(),
+  status: zod.enum(["scheduled", "in_progress", "completed"]),
+  score: zod.number().nullish(),
+  durationSecs: zod.number().nullish(),
+  feedback: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  completedAt: zod.coerce.date().nullish(),
+});
+
+/**
+ * @summary List notifications for the current user
+ */
+export const ListNotificationsResponse = zod.object({
+  notifications: zod.array(
+    zod.object({
+      id: zod.number(),
+      userId: zod.string(),
+      type: zod.enum([
+        "interview_ready",
+        "resume_feedback",
+        "job_match",
+        "system",
+      ]),
+      title: zod.string(),
+      body: zod.string(),
+      read: zod.boolean(),
+      createdAt: zod.coerce.date(),
+    }),
+  ),
+});
+
+/**
+ * @summary Mark a notification as read
+ */
+export const MarkNotificationReadParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const MarkNotificationReadResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary Mark all notifications as read
+ */
+export const MarkAllNotificationsReadResponse = zod.object({
+  success: zod.boolean(),
+});
